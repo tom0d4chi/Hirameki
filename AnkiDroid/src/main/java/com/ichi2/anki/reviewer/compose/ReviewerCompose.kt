@@ -201,12 +201,17 @@ fun ReviewerContent(
     var pendingDeleteCardId by rememberSaveable { mutableStateOf<CardId?>(null) }
     var missingUserActionNumber by rememberSaveable { mutableStateOf<String?>(null) }
     val appearance = state.answerButtonsAppearance
+    val showAnswerBar = appearance.showAnswerBar
     var floatingBarHeight by remember { mutableIntStateOf(0) }
     var whiteboardToolbarHeight by remember { mutableIntStateOf(0) }
     val floatingBarHeightDp = with(LocalDensity.current) { floatingBarHeight.toDp() }
     val whiteboardToolbarHeightDp = with(LocalDensity.current) { whiteboardToolbarHeight.toDp() }
     val floatingBarClearance =
-        if (appearance.isDocked) 0.dp else floatingBarHeightDp + FloatingToolbarDefaults.ScreenOffset
+        if (appearance.isDocked || !showAnswerBar) {
+            0.dp
+        } else {
+            floatingBarHeightDp + FloatingToolbarDefaults.ScreenOffset
+        }
     val context = LocalContext.current
     val currentContext by rememberUpdatedState(context)
     val snackbarHostState = remember { SnackbarHostState() }
@@ -361,11 +366,12 @@ fun ReviewerContent(
                 onToggleMark = { viewModel.onEvent(ReviewerEvent.ToggleMark) },
                 onSetFlag = { viewModel.onEvent(ReviewerEvent.SetFlag(it)) },
                 isAnswerShown = state.isAnswerShown,
-                showMoreOptions = appearance.moreOptionsInTopAppBar,
+                // The answer bar hosts the overflow button: move it up when the bar is hidden
+                showMoreOptions = appearance.moreOptionsInTopAppBar || !showAnswerBar,
                 onMoreOptionsClick = { showBottomSheet = true },
             ) { viewModel.onEvent(ReviewerEvent.UnanswerCard) }
         }, bottomBar = {
-            if (appearance.isDocked) {
+            if (appearance.isDocked && showAnswerBar) {
                 AnswerBar(
                     state = answerBarState,
                     appearance = appearance,
@@ -523,7 +529,7 @@ fun ReviewerContent(
                         }
                     }
 
-                    if (appearance.isDocked) {
+                    if (appearance.isDocked && showAnswerBar) {
                         // The card ends above the docked bar: round its bottom corners into the frame
                         Box(
                             modifier =
@@ -535,7 +541,7 @@ fun ReviewerContent(
                                     .graphicsLayer { rotationZ = 180f }
                                     .background(MaterialTheme.colorScheme.surfaceContainer, invertedTopCornersShape),
                         )
-                    } else {
+                    } else if (showAnswerBar) {
                         AnswerBar(
                             state = answerBarState,
                             appearance = appearance,

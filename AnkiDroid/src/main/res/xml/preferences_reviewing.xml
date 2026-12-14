@@ -47,6 +47,11 @@
             android:title="@string/pref_keep_screen_on" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
+            android:key="@string/show_answer_buttons_key"
+            android:title="@string/show_answer_buttons"
+            android:summary="@string/show_answer_buttons_summ" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
             android:key="@string/show_answer_button_badges_key"
             android:title="@string/show_answer_button_badges"
             android:summary="@string/show_answer_button_badges_summ" />

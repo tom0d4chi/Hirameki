@@ -20,6 +20,8 @@ data class AnswerButtonsAppearance(
     val moreOptionsPosition: MoreOptionsPosition = MoreOptionsPosition.START,
     val showBadges: Boolean = true,
     val colorize: Boolean = false,
+    /** When false, the answer bar is not drawn at all and the card uses the freed space. */
+    val showAnswerBar: Boolean = true,
 ) {
     val isDocked: Boolean get() = layout != AnswerButtonsLayout.FLOATING
 
@@ -34,6 +36,7 @@ data class AnswerButtonsAppearance(
                 moreOptionsPosition = Prefs.moreOptionsPosition,
                 showBadges = Prefs.showAnswerButtonBadges,
                 colorize = Prefs.colorizeAnswerButtons,
+                showAnswerBar = Prefs.showAnswerButtons,
             )
     }
 }

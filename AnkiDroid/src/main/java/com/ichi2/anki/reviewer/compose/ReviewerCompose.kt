@@ -201,7 +201,9 @@ fun ReviewerContent(
     var pendingDeleteCardId by rememberSaveable { mutableStateOf<CardId?>(null) }
     var missingUserActionNumber by rememberSaveable { mutableStateOf<String?>(null) }
     val appearance = state.answerButtonsAppearance
-    val showAnswerBar = appearance.showAnswerBar
+    val answerBarState = state.toAnswerBarState()
+    // A card asking for a typed answer needs the bar's input field: hide it only when there is none
+    val showAnswerBar = appearance.showAnswerBar || answerBarState.typeIn != null
     var floatingBarHeight by remember { mutableIntStateOf(0) }
     var whiteboardToolbarHeight by remember { mutableIntStateOf(0) }
     val floatingBarHeightDp = with(LocalDensity.current) { floatingBarHeight.toDp() }
@@ -338,8 +340,6 @@ fun ReviewerContent(
             },
         )
     }
-
-    val answerBarState = state.toAnswerBarState()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(snackbarHost = {

@@ -321,6 +321,8 @@ open class Reviewer :
     override fun onResume() {
         super.onResume()
         // answerField?.focusWithKeyboard() logic handled by Compose
+        // Re-read the appearance settings so changes made in Settings apply on return
+        viewModel.refreshAnswerButtonsAppearance()
     }
 
     override fun onDestroy() {
